@@ -1,6 +1,6 @@
 # ShopSphere
 
-A role-based e-commerce web application built for the Database Systems project (Group X).
+A role-based e-commerce web application built for the Database Systems project.
 It is the single, consolidated, database-backed web app described in the proposal: one Spring Boot
 application, a MySQL relational database (9 tables), two logins (Customer and Administrator) with
 different access, and a transactional checkout.
@@ -11,7 +11,7 @@ different access, and a transactional checkout.
 
 ## Tech stack
 - Java 21, Spring Boot 3.3 (Web, Data JPA, Security, Thymeleaf)
-- MySQL 8 (primary) or H2 (quick demo)
+- MySQL 8 (primary) 
 - Thymeleaf + Bootstrap 5 server-rendered UI
 
 ## How to run
@@ -25,20 +25,6 @@ different access, and a transactional checkout.
    ```
 3. Open http://localhost:8080
 
-### Option B — H2 in-memory (no database setup)
-```
-mvn spring-boot:run -Dspring-boot.run.profiles=h2
-```
-Everything works the same; data resets when the app stops. H2 console: http://localhost:8080/h2-console
-(JDBC URL `jdbc:h2:mem:shopsphere`).
-
-## Demo logins (seeded on first run)
-| Role      | Email              | Password    |
-|-----------|--------------------|-------------|
-| Admin     | admin@shop.com     | admin123    |
-| Customer  | customer@shop.com  | customer123 |
-
-You can also register a new customer from the **Register** page.
 
 ## What each role can do
 - **Customer:** browse/search the catalog, add to cart, checkout (creates an order + payment in one
