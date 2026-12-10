@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin - Users')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<main class="container my-4">
+    <h3 class="mb-3">Users</h3>
+    <table class="table bg-white align-middle">
+        <thead>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Change role</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.id}">1</td>
+            <td th:text="${u.name}">Name</td>
+            <td th:text="${u.email}">email</td>
+            <td><span class="badge" th:classappend="${u.role.name() == 'ADMIN'} ? 'bg-dark' : 'bg-secondary'"
+                      th:text="${u.role}">ROLE</span></td>
+            <td>
+                <form th:action="@{'/admin/users/' + ${u.id} + '/role'}" method="post" class="d-flex gap-2">
+                    <select name="role" class="form-select form-select-sm" style="width:auto;">
+                        <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"
+                                th:selected="${r == u.role}">R</option>
+                    </select>
+                    <button class="btn btn-sm btn-outline-primary" type="submit">Set</button>
+                </form>
+            </td>
+            <td>
+                <form th:action="@{'/admin/users/' + ${u.id} + '/delete'}" method="post"
+                      onsubmit="return confirm('Delete this user?');">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

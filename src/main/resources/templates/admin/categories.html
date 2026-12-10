@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin - Categories')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<main class="container my-4" style="max-width: 560px;">
+    <h3 class="mb-3">Categories</h3>
+    <form th:action="@{/admin/categories/save}" method="post" class="d-flex gap-2 mb-3">
+        <input type="text" name="name" class="form-control" placeholder="New category name" required/>
+        <button class="btn btn-primary" type="submit">Add</button>
+    </form>
+    <table class="table bg-white align-middle">
+        <thead><tr><th>ID</th><th>Name</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="c : ${categories}">
+            <td th:text="${c.id}">1</td>
+            <td th:text="${c.name}">Name</td>
+            <td>
+                <form th:action="@{'/admin/categories/' + ${c.id} + '/delete'}" method="post"
+                      onsubmit="return confirm('Delete this category?');">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

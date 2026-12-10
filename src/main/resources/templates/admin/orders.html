@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin - Orders')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<main class="container my-4">
+    <h3 class="mb-3">All orders</h3>
+    <div th:if="${orders.isEmpty()}" class="alert alert-info">No orders yet.</div>
+    <table class="table bg-white align-middle" th:unless="${orders.isEmpty()}">
+        <thead>
+        <tr><th>#</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th>Update</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="o : ${orders}">
+            <td th:text="${o.id}">1</td>
+            <td th:text="${o.user.email}">email</td>
+            <td th:text="${#temporals.format(o.orderDate, 'dd MMM yyyy, HH:mm')}">date</td>
+            <td th:text="'₹' + ${#numbers.formatDecimal(o.totalAmount,1,2)}">₹0</td>
+            <td><span class="badge bg-secondary" th:text="${o.status}">NEW</span></td>
+            <td>
+                <form th:action="@{'/admin/orders/' + ${o.id} + '/status'}" method="post" class="d-flex gap-2">
+                    <select name="status" class="form-select form-select-sm" style="width:auto;">
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                                th:selected="${s == o.status}">S</option>
+                    </select>
+                    <button class="btn btn-sm btn-outline-primary" type="submit">Set</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

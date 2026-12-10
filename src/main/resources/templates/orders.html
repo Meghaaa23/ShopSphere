@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('ShopSphere - My Orders')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<main class="container my-4">
+    <h3 class="mb-3">My orders</h3>
+    <div th:if="${orders.isEmpty()}" class="alert alert-info">You have no orders yet.</div>
+    <table class="table bg-white" th:unless="${orders.isEmpty()}">
+        <thead>
+        <tr><th>Order #</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="o : ${orders}">
+            <td th:text="${o.id}">1</td>
+            <td th:text="${#temporals.format(o.orderDate, 'dd MMM yyyy, HH:mm')}">date</td>
+            <td th:text="${o.items.size()}">0</td>
+            <td th:text="'₹' + ${#numbers.formatDecimal(o.totalAmount,1,2)}">₹0</td>
+            <td><span class="badge bg-secondary" th:text="${o.status}">NEW</span></td>
+            <td><a class="btn btn-sm btn-outline-secondary" th:href="@{'/orders/' + ${o.id}}">View</a></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

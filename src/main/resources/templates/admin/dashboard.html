@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin - Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<main class="container my-4">
+    <h3 class="mb-3">Admin dashboard</h3>
+
+    <div class="row row-cols-2 row-cols-md-4 g-3 mb-4">
+        <div class="col"><div class="card card-body text-center"><div class="h4 mb-0" th:text="${productCount}">0</div><div class="text-muted small">Products</div></div></div>
+        <div class="col"><div class="card card-body text-center"><div class="h4 mb-0" th:text="${categoryCount}">0</div><div class="text-muted small">Categories</div></div></div>
+        <div class="col"><div class="card card-body text-center"><div class="h4 mb-0" th:text="${userCount}">0</div><div class="text-muted small">Users</div></div></div>
+        <div class="col"><div class="card card-body text-center"><div class="h4 mb-0" th:text="${orderCount}">0</div><div class="text-muted small">Orders</div></div></div>
+    </div>
+
+    <h6>Orders by status</h6>
+    <div class="row row-cols-2 row-cols-md-4 g-3 mb-4">
+        <div class="col"><div class="card card-body text-center"><div class="h5 mb-0" th:text="${newCount}">0</div><div class="text-muted small">New</div></div></div>
+        <div class="col"><div class="card card-body text-center"><div class="h5 mb-0" th:text="${paidCount}">0</div><div class="text-muted small">Paid</div></div></div>
+        <div class="col"><div class="card card-body text-center"><div class="h5 mb-0" th:text="${shippedCount}">0</div><div class="text-muted small">Shipped</div></div></div>
+        <div class="col"><div class="card card-body text-center"><div class="h5 mb-0" th:text="${cancelledCount}">0</div><div class="text-muted small">Cancelled</div></div></div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" th:href="@{/admin/products}">Manage products</a>
+        <a class="btn btn-outline-primary" th:href="@{/admin/categories}">Categories</a>
+        <a class="btn btn-outline-primary" th:href="@{/admin/orders}">Orders</a>
+        <a class="btn btn-outline-primary" th:href="@{/admin/users}">Users</a>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

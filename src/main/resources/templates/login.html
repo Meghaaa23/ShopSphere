@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('ShopSphere - Login')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<main class="container my-4" style="max-width: 420px;">
+    <h3 class="mb-3">Sign in</h3>
+    <div class="alert alert-danger" th:if="${param.error}">Invalid email or password.</div>
+    <div class="alert alert-info" th:if="${param.loggedOut}">You have been signed out.</div>
+
+    <form th:action="@{/login}" method="post" class="card card-body">
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="username" class="form-control" required autofocus/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required/>
+        </div>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+        <div class="text-center mt-3 small">
+            No account? <a th:href="@{/register}">Register</a>
+        </div>
+    </form>
+
+    <div class="alert alert-light border mt-3 small">
+        <strong>Demo logins</strong><br/>
+        Admin — admin@shop.com / admin123<br/>
+        Customer — customer@shop.com / customer123
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

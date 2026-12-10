@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('ShopSphere - Product')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<main class="container my-4">
+    <a class="btn btn-link px-0 mb-2" th:href="@{/}">&larr; Back to catalog</a>
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="product-thumb" style="height:260px;">
+                <img th:if="${product.imageUrl}" th:src="${product.imageUrl}" alt="" class="img-fluid"/>
+                <span th:unless="${product.imageUrl}" style="font-size:4rem;">&#9917;</span>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <h3 th:text="${product.name}">Name</h3>
+            <div class="text-muted mb-2" th:text="${product.category != null ? product.category.name : 'Uncategorized'}">Cat</div>
+            <div class="h4 price" th:text="'₹' + ${#numbers.formatDecimal(product.price,1,2)}">₹0.00</div>
+            <p th:text="${product.description}">Description</p>
+            <div class="mb-3 small"
+                 th:classappend="${product.stockQty > 0} ? 'text-success' : 'text-danger'"
+                 th:text="${product.stockQty > 0} ? ('In stock: ' + ${product.stockQty}) : 'Out of stock'">stock</div>
+
+            <form sec:authorize="hasRole('CUSTOMER')" th:action="@{/cart/add}" method="post"
+                  class="row g-2 align-items-end" th:if="${product.stockQty > 0}">
+                <input type="hidden" name="productId" th:value="${product.id}"/>
+                <div class="col-auto">
+                    <label class="form-label small">Qty</label>
+                    <input type="number" name="quantity" value="1" min="1" th:max="${product.stockQty}"
+                           class="form-control" style="width:90px;"/>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-primary" type="submit">Add to cart</button>
+                </div>
+            </form>
+            <div sec:authorize="isAnonymous()" class="alert alert-light border">
+                <a th:href="@{/login}">Sign in</a> as a customer to buy or review.
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4"/>
+    <h5>Reviews</h5>
+    <div th:if="${reviews.isEmpty()}" class="text-muted">No reviews yet.</div>
+    <ul class="list-group mb-4" th:unless="${reviews.isEmpty()}">
+        <li class="list-group-item" th:each="r : ${reviews}">
+            <strong th:text="'★ ' + ${r.rating} + '/5'">★ 5/5</strong>
+            <span class="text-muted small ms-2" th:text="${r.user.name}">user</span>
+            <div th:text="${r.comment}">comment</div>
+        </li>
+    </ul>
+
+    <div sec:authorize="hasRole('CUSTOMER')" class="card">
+        <div class="card-body">
+            <h6>Write a review</h6>
+            <form th:action="@{/reviews}" method="post" class="row g-2">
+                <input type="hidden" name="productId" th:value="${product.id}"/>
+                <div class="col-auto">
+                    <select name="rating" class="form-select">
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Good</option>
+                        <option value="3">3 - Okay</option>
+                        <option value="2">2 - Poor</option>
+                        <option value="1">1 - Bad</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <input type="text" name="comment" class="form-control" placeholder="Your thoughts (optional)"/>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-outline-primary" type="submit">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
